@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peace Road 재단</title>
   <style>
-    /* 기본 색상 팔레트 */
+    /* 🌿 컬러 팔레트 */
     :root {
       --milk-brown: #e4c9a3;
       --beige: #f7f2e8;
       --mint-green: #bde3d2;
       --dark-brown: #4b3b2d;
+      --soft-green: #d6f2e2;
+      --accent: #8ec5b3;
     }
 
     * {
@@ -28,39 +30,62 @@
       background-color: var(--beige);
       color: var(--dark-brown);
       overflow-x: hidden;
+      line-height: 1.7;
     }
 
+    /* 헤더 */
     header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      background-color: var(--beige);
-      padding: 1rem 2rem;
+      background-color: rgba(247, 242, 232, 0.95);
+      padding: 1rem 2.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
       z-index: 100;
+      backdrop-filter: blur(6px);
     }
 
     header h1 {
-      font-size: 1.4rem;
+      font-size: 1.6rem;
+      font-weight: 700;
       color: var(--dark-brown);
+      letter-spacing: 0.5px;
     }
 
     nav a {
-      margin-left: 20px;
+      margin-left: 22px;
       text-decoration: none;
       color: var(--dark-brown);
       font-weight: 500;
-      transition: color 0.3s;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--mint-green);
+      transition: width 0.3s ease;
     }
 
     nav a:hover {
-      color: var(--mint-green);
+      color: var(--accent);
     }
 
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* 섹션 */
     section {
       min-height: 100vh;
       display: flex;
@@ -68,58 +93,110 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 4rem 2rem;
+      padding: 6rem 2rem 4rem;
+      position: relative;
     }
 
     section:nth-child(even) {
-      background-color: var(--mint-green);
+      background: linear-gradient(135deg, var(--mint-green), var(--soft-green));
     }
 
     section h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
       color: var(--dark-brown);
+      font-weight: 700;
+      letter-spacing: -0.5px;
     }
 
     section p {
       max-width: 700px;
-      line-height: 1.8;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
+      color: #3e2f23;
+      line-height: 1.85;
     }
 
+    /* 버튼 */
     .cta-button {
       display: inline-block;
-      margin-top: 1.5rem;
-      padding: 0.8rem 1.8rem;
-      background-color: var(--milk-brown);
+      margin-top: 2rem;
+      padding: 0.9rem 2rem;
+      background: var(--milk-brown);
       color: var(--dark-brown);
       text-decoration: none;
-      border-radius: 25px;
+      border-radius: 30px;
       font-weight: 600;
-      transition: background 0.3s;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
     }
 
     .cta-button:hover {
-      background-color: var(--mint-green);
+      background-color: var(--accent);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
     }
 
+    /* 푸터 */
     footer {
       background-color: var(--milk-brown);
-      padding: 2rem;
+      padding: 2.5rem 1rem;
       text-align: center;
       color: var(--dark-brown);
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
+    }
+
+    footer p {
+      opacity: 0.9;
     }
 
     /* 부드러운 등장 애니메이션 */
     .fade-in {
       opacity: 0;
-      transform: translateY(30px);
-      transition: all 1s ease;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
     }
 
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* 섹션 구분 라인 (장식용) */
+    section::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background-color: var(--milk-brown);
+      border-radius: 2px;
+      margin-top: 2rem;
+    }
+
+    /* 반응형 */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 1rem;
+      }
+      nav {
+        margin-top: 0.5rem;
+      }
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+      section h2 {
+        font-size: 1.8rem;
+      }
+      section p {
+        font-size: 1rem;
+      }
     }
 
   </style>
@@ -137,7 +214,6 @@
     </nav>
   </header>
 
-  <!-- 소개 -->
   <section id="intro" class="fade-in">
     <h2>지구와 함께 걷는 길, Peace Road</h2>
     <p>Peace Road 재단은 사람과 자연이 함께 살아가는 세상을 꿈꿉니다.  
@@ -145,7 +221,6 @@
       지구의 평화로운 내일을 만들어갑니다.</p>
   </section>
 
-  <!-- 핵심활동 -->
   <section id="activity" class="fade-in">
     <h2>핵심활동: 학교숲 재생 프로젝트</h2>
     <p>도시 속 잃어버린 자연을 되살리기 위해  
@@ -156,7 +231,6 @@
     <a href="#campaign" class="cta-button">참여하기</a>
   </section>
 
-  <!-- 캠페인 참여 -->
   <section id="campaign" class="fade-in">
     <h2>Peace Road 캠페인 참여</h2>
     <p>“나의 한 걸음이 지구의 숨이 됩니다.”  
@@ -165,7 +239,6 @@
     <a href="#contact" class="cta-button">참여 신청하기</a>
   </section>
 
-  <!-- 뉴스/스토리 -->
   <section id="news" class="fade-in">
     <h2>뉴스 & 스토리</h2>
     <p>🌱 2025.10 - 제3회 학교숲 축제 개최<br>
@@ -174,7 +247,6 @@
     <a href="#" class="cta-button">더 보기</a>
   </section>
 
-  <!-- 후원/문의 -->
   <section id="contact" class="fade-in">
     <h2>후원 및 문의</h2>
     <p>Peace Road의 활동은 여러분의 관심과 참여로 이어집니다.<br>
@@ -189,11 +261,11 @@
   </footer>
 
   <script>
-    // 스크롤 시 부드럽게 등장 애니메이션
+    // 🌿 스크롤 시 페이드인 효과
     const faders = document.querySelectorAll('.fade-in');
     const appearOptions = { threshold: 0.3 };
 
-    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('visible');
@@ -205,5 +277,7 @@
       appearOnScroll.observe(fader);
     });
   </script>
+
 </body>
 </html>
+
