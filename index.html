@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peace Road 재단</title>
+
+  <!-- 🌿 구글 폰트: 따뜻하고 부드러운 감성의 폰트 -->
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@500;700&family=Sunflower:wght@500;700&display=swap" rel="stylesheet">
+
   <style>
-    /* 🌿 컬러 팔레트 */
+    /* 🌿 자연 감성 컬러 팔레트 */
     :root {
-      --milk-brown: #e4c9a3;
-      --beige: #f7f2e8;
-      --mint-green: #bde3d2;
-      --dark-brown: #4b3b2d;
-      --soft-green: #d6f2e2;
-      --accent: #8ec5b3;
+      --forest-green: #7ba892;
+      --soft-beige: #f9f7f3;
+      --leaf-green: #b5d6c2;
+      --deep-brown: #3d2e24;
+      --warm-ivory: #f5ede2;
+      --accent-green: #91c9a5;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Noto Sans KR', sans-serif;
+      font-family: 'Sunflower', 'Noto Sans KR', sans-serif;
     }
 
     html {
@@ -27,39 +31,54 @@
     }
 
     body {
-      background-color: var(--beige);
-      color: var(--dark-brown);
+      background-color: var(--soft-beige);
+      color: var(--deep-brown);
       overflow-x: hidden;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
-    /* 헤더 */
+    /* 🌳 헤더 */
     header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      background-color: rgba(247, 242, 232, 0.95);
-      padding: 1rem 2.5rem;
+      background-color: rgba(249, 247, 243, 0.95);
+      padding: 0.8rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
       z-index: 100;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
     }
 
-    header h1 {
+    /* 로고 영역 */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .logo span {
+      font-family: 'Nanum Myeongjo', serif;
       font-size: 1.6rem;
       font-weight: 700;
-      color: var(--dark-brown);
+      color: var(--deep-brown);
       letter-spacing: 0.5px;
     }
 
+    /* 네비게이션 */
     nav a {
       margin-left: 22px;
       text-decoration: none;
-      color: var(--dark-brown);
+      color: var(--deep-brown);
       font-weight: 500;
       font-size: 1rem;
       position: relative;
@@ -73,19 +92,19 @@
       left: 0;
       width: 0%;
       height: 2px;
-      background-color: var(--mint-green);
+      background-color: var(--leaf-green);
       transition: width 0.3s ease;
     }
 
     nav a:hover {
-      color: var(--accent);
+      color: var(--accent-green);
     }
 
     nav a:hover::after {
       width: 100%;
     }
 
-    /* 섹션 */
+    /* 🌾 섹션 */
     section {
       min-height: 100vh;
       display: flex;
@@ -93,57 +112,58 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 6rem 2rem 4rem;
+      padding: 7rem 2rem 5rem;
       position: relative;
+      background: var(--soft-beige);
     }
 
     section:nth-child(even) {
-      background: linear-gradient(135deg, var(--mint-green), var(--soft-green));
+      background: linear-gradient(160deg, var(--leaf-green) 0%, var(--warm-ivory) 100%);
     }
 
     section h2 {
-      font-size: 2.2rem;
-      margin-bottom: 1.2rem;
-      color: var(--dark-brown);
+      font-size: 2.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--deep-brown);
       font-weight: 700;
-      letter-spacing: -0.5px;
+      font-family: 'Nanum Myeongjo', serif;
     }
 
     section p {
-      max-width: 700px;
+      max-width: 720px;
       font-size: 1.1rem;
       color: #3e2f23;
-      line-height: 1.85;
+      line-height: 1.9;
     }
 
-    /* 버튼 */
+    /* 🌼 버튼 */
     .cta-button {
       display: inline-block;
-      margin-top: 2rem;
+      margin-top: 2.2rem;
       padding: 0.9rem 2rem;
-      background: var(--milk-brown);
-      color: var(--dark-brown);
+      background: var(--forest-green);
+      color: #fff;
       text-decoration: none;
       border-radius: 30px;
       font-weight: 600;
       font-size: 1rem;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      letter-spacing: 0.3px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
       transition: all 0.3s ease;
     }
 
     .cta-button:hover {
-      background-color: var(--accent);
-      color: white;
+      background-color: var(--accent-green);
       transform: translateY(-3px);
-      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
     }
 
-    /* 푸터 */
+    /* 🌱 푸터 */
     footer {
-      background-color: var(--milk-brown);
+      background-color: var(--forest-green);
       padding: 2.5rem 1rem;
       text-align: center;
-      color: var(--dark-brown);
+      color: white;
       font-size: 0.95rem;
       letter-spacing: 0.2px;
     }
@@ -152,7 +172,7 @@
       opacity: 0.9;
     }
 
-    /* 부드러운 등장 애니메이션 */
+    /* 🌿 부드러운 등장 애니메이션 */
     .fade-in {
       opacity: 0;
       transform: translateY(40px);
@@ -164,7 +184,7 @@
       transform: translateY(0);
     }
 
-    /* 섹션 구분 라인 (장식용) */
+    /* 섹션 구분 라인 */
     section::after {
       content: "";
       position: absolute;
@@ -173,12 +193,12 @@
       transform: translateX(-50%);
       width: 60px;
       height: 3px;
-      background-color: var(--milk-brown);
+      background-color: var(--accent-green);
       border-radius: 2px;
       margin-top: 2rem;
     }
 
-    /* 반응형 */
+    /* 🌸 반응형 */
     @media (max-width: 768px) {
       header {
         flex-direction: column;
@@ -197,14 +217,22 @@
       section p {
         font-size: 1rem;
       }
+      .logo span {
+        font-size: 1.3rem;
+      }
     }
-
   </style>
 </head>
+
 <body>
 
   <header>
-    <h1>Peace Road 재단</h1>
+    <div class="logo">
+      <!-- 예시 로고: 잎사귀 아이콘 (원하시면 실제 로고 이미지 파일로 교체 가능) -->
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Peace Road 로고">
+      <span>Peace Road 재단</span>
+    </div>
+
     <nav>
       <a href="#intro">소개</a>
       <a href="#activity">핵심활동</a>
@@ -216,7 +244,7 @@
 
   <section id="intro" class="fade-in">
     <h2>지구와 함께 걷는 길, Peace Road</h2>
-    <p>Peace Road 재단은 사람과 자연이 함께 살아가는 세상을 꿈꿉니다.  
+    <p>Peace Road 재단은 사람과 자연이 조화롭게 살아가는 세상을 꿈꿉니다.  
       생태 보존, 환경 교육, 지속 가능한 삶을 위한 다양한 캠페인을 통해  
       지구의 평화로운 내일을 만들어갑니다.</p>
   </section>
@@ -273,9 +301,7 @@
       });
     }, appearOptions);
 
-    faders.forEach(fader => {
-      appearOnScroll.observe(fader);
-    });
+    faders.forEach(fader => appearOnScroll.observe(fader));
   </script>
 
 </body>
