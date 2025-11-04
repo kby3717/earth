@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peace Road 재단</title>
+  <style>
+    /* 기본 색상 팔레트 */
+    :root {
+      --milk-brown: #e4c9a3;
+      --beige: #f7f2e8;
+      --mint-green: #bde3d2;
+      --dark-brown: #4b3b2d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--beige);
+      color: var(--dark-brown);
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--beige);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      color: var(--dark-brown);
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--dark-brown);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--mint-green);
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    section:nth-child(even) {
+      background-color: var(--mint-green);
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--dark-brown);
+    }
+
+    section p {
+      max-width: 700px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.8rem;
+      background-color: var(--milk-brown);
+      color: var(--dark-brown);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .cta-button:hover {
+      background-color: var(--mint-green);
+    }
+
+    footer {
+      background-color: var(--milk-brown);
+      padding: 2rem;
+      text-align: center;
+      color: var(--dark-brown);
+    }
+
+    /* 부드러운 등장 애니메이션 */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Peace Road 재단</h1>
+    <nav>
+      <a href="#intro">소개</a>
+      <a href="#activity">핵심활동</a>
+      <a href="#campaign">캠페인 참여</a>
+      <a href="#news">뉴스/스토리</a>
+      <a href="#contact">후원/문의</a>
+    </nav>
+  </header>
+
+  <!-- 소개 -->
+  <section id="intro" class="fade-in">
+    <h2>지구와 함께 걷는 길, Peace Road</h2>
+    <p>Peace Road 재단은 사람과 자연이 함께 살아가는 세상을 꿈꿉니다.  
+      생태 보존, 환경 교육, 지속 가능한 삶을 위한 다양한 캠페인을 통해  
+      지구의 평화로운 내일을 만들어갑니다.</p>
+  </section>
+
+  <!-- 핵심활동 -->
+  <section id="activity" class="fade-in">
+    <h2>핵심활동: 학교숲 재생 프로젝트</h2>
+    <p>도시 속 잃어버린 자연을 되살리기 위해  
+      학교 내 유휴 공간을 지역 생태 숲으로 조성합니다.  
+      학생과 지역사회가 함께 참여하며,  
+      직접 나무를 심고 생태계를 관찰하는 경험을 통해  
+      환경 감수성과 공동체 의식을 키워갑니다.</p>
+    <a href="#campaign" class="cta-button">참여하기</a>
+  </section>
+
+  <!-- 캠페인 참여 -->
+  <section id="campaign" class="fade-in">
+    <h2>Peace Road 캠페인 참여</h2>
+    <p>“나의 한 걸음이 지구의 숨이 됩니다.”  
+      지금 바로 Peace Road의 작은 실천에 동참하세요.  
+      걷기 챌린지, 플로깅, 나무심기 등 다양한 활동이 기다립니다.</p>
+    <a href="#contact" class="cta-button">참여 신청하기</a>
+  </section>
+
+  <!-- 뉴스/스토리 -->
+  <section id="news" class="fade-in">
+    <h2>뉴스 & 스토리</h2>
+    <p>🌱 2025.10 - 제3회 학교숲 축제 개최<br>
+       🌿 2025.07 - Peace Walk 캠페인 전국 동시 진행<br>
+       🍃 2025.03 - ‘숨, 다시 이어가다’ 환경 교육 프로그램 개시</p>
+    <a href="#" class="cta-button">더 보기</a>
+  </section>
+
+  <!-- 후원/문의 -->
+  <section id="contact" class="fade-in">
+    <h2>후원 및 문의</h2>
+    <p>Peace Road의 활동은 여러분의 관심과 참여로 이어집니다.<br>
+      후원, 자원봉사, 협력 문의는 아래로 연락해주세요.</p>
+    <p>📧 peace@peaceroad.org<br>
+       ☎ 02-1234-5678</p>
+    <a href="mailto:peace@peaceroad.org" class="cta-button">이메일 보내기</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Peace Road Foundation | 함께 만드는 지속 가능한 미래</p>
+  </footer>
+
+  <script>
+    // 스크롤 시 부드럽게 등장 애니메이션
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.3 };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+</body>
+</html>
